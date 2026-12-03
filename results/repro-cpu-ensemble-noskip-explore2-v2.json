@@ -1,0 +1,22 @@
+{
+  "what": "Independent retraining of submissions/ensemble-noskip-explore2-v2 from the Zenodo train.npz alone (md5-verified), CPU only, scored with tools/reproduce_validation.py",
+  "environment": "Linux x86_64, 4 vCPU, no GPU; Python 3.11+, torch 2.10.0, numpy 2.4.6, scikit-learn 1.9.1",
+  "date": "2026-12-03",
+  "metric_self_check": "official baseline lr_auprc 0.5603341514 and all per-dataset values reproduced to <=1.1e-16",
+  "staged_weights_validation": {"ensemble-noskip-explore2-v2": 0.6066, "ensemble-aug-both": 0.6104, "submission": 0.6033},
+  "initial_pt_byte_identical_to_staged": true,
+  "train_augmented_npz_identical_across_cpu_runs": true,
+  "cpu_runs": {
+    "20261121": {"lr_auprc": 0.6044, "direction_accuracy": 0.8057, "lr_auroc": 0.8997, "weights_sha256": "9beebc1608b1628955c17b8be1a0a1ddb9d3eda9bbd56b41891a53c92c8434e9", "rerun_byte_identical": true, "train_seconds": 1185},
+    "1": {"lr_auprc": 0.6116, "direction_accuracy": 0.8013, "lr_auroc": 0.9018, "weights_sha256": "c9d7f5cba6d97dd3f89e7f1be1ee85c6df79be181a1e0754ac2a2e2dadef7714"},
+    "2": {"lr_auprc": 0.6098, "direction_accuracy": 0.8275, "lr_auroc": 0.9001, "weights_sha256": "081acd256dfee659bf44510186d12bf5f831979edc464a2416f26218f8329191"}
+  },
+  "weights_pt_byte_identical_to_staged": false,
+  "max_abs_param_diff_vs_staged_seed_20261121": {"m1": 0.5595, "m2": 0.2364},
+  "summary": {
+    "gpu_original_3_seeds": "0.6066 +/- 0.0006 (results/loopholes/model_eval_ensemble-noskip-explore2-v2.json)",
+    "cpu_3_seeds": "0.6086 +/- 0.0038",
+    "all_6_runs": "0.6076 +/- 0.0026; delta vs baseline +0.047",
+    "conclusion": "Headline score and gain reproduce. Byte-identical weights.pt holds only on the same device/software stack (CPU-to-CPU and, per the original record, GPU-to-GPU); CPU and CUDA floating-point differences change the trained weights, and the cross-hardware seed spread (~0.003-0.004) is larger than the GPU-only +/-0.001."
+  }
+}

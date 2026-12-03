@@ -58,9 +58,31 @@ Data are not included. Download them from Zenodo
 python train/train.py --data_dir $DATA_DIR --seed 20261121 --initial-out initial.pt --out weights.pt
 ```
 
-Training uses the train split only. A clean, network-free rerun reproduces `weights.pt` and
-`initial.pt` byte for byte (493 s on an RTX 5060 laptop GPU; 547 s for R8). The submission packages
-do not depend on SIDERIUS. Environment: Python 3.12, PyTorch 2.10, NumPy 2.4, scikit-learn 1.9.1;
+Training uses the train split only. On the original machine, a clean, network-free rerun reproduced
+`weights.pt` and `initial.pt` byte for byte (493 s on an RTX 5060 laptop GPU; 547 s for R8). The
+submission packages do not depend on SIDERIUS.
+
+To check the validation scores without SIDERIUS or the task package:
+
+```bash
+python tools/reproduce_validation.py --data_dir $DATA_DIR                      # committed weights
+python tools/reproduce_validation.py --data_dir $DATA_DIR \
+    submissions/ensemble-noskip-explore2-v2 --weights path/to/retrained/weights.pt
+```
+
+It re-implements the official metric and first checks itself against the stored official baseline
+numbers (lr_auprc 0.5603341514, every per-dataset value within 1e-16).
+
+**Independent reproduction (CPU, 2026-12-03)** (`results/repro-cpu-ensemble-noskip-explore2-v2.json`):
+- The committed weights score 0.6066 (R7), 0.6104 (R8) and 0.6033 (R5), as reported.
+- `initial.pt` and the generator-augmented training data come out byte-identical. CPU retraining is
+  deterministic: two runs gave identical weights.
+- `weights.pt` is **not** byte-identical across hardware. CPU and CUDA give different floating-point
+  results, which change the trained weights. Byte-identical retraining needs the same device and
+  software stack.
+- Retraining R7 on CPU gave 0.6044, 0.6116 and 0.6098 for seeds 20261121, 1 and 2
+  (0.609 ± 0.004). The original GPU runs gave 0.607 ± 0.001. The headline result (≈0.607, +0.047 vs
+  baseline) reproduces. Expect seed-to-seed and hardware spread of about ±0.003–0.004, not ±0.001. Environment: Python 3.12, PyTorch 2.10, NumPy 2.4, scikit-learn 1.9.1;
 SIDERIUS v1.1.0 (checkout `5ccb436f`) for all evaluation.
 
 > **Note on paths.** The SIDERIUS workflows and helper scripts under `siderius/` are run records. They
@@ -105,7 +127,7 @@ Andrew Lee made all research decisions, wrote the advice files and analysis judg
 report. Claude Code set up the environment, wrote the analysis and packaging scripts, ran the
 experiments, and organised the logs into tables and figures. SIDERIUS's own agents (Claude Sonnet 5.5,
 OpenAI gpt-5.6-luna, Gemini 3.1 Flash-Lite) proposed and implemented the trained models. Outputs were
-verified by reproducing the official baseline to 1e-10, by byte-identical retraining, and with the
+verified by reproducing the official baseline to 1e-10, by byte-identical retraining on the same GPU, and with the
 official metric and Health code. See report Section 6 for details.
 
 ## License

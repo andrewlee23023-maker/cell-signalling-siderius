@@ -43,7 +43,8 @@ Smooth-L1 loss on the binary target; AdamW lr 0.002, weight decay 0.001; batch 3
 to 1e-5; fixed 24 epochs (last epoch kept; validation never read). `initial.pt` saved before any optimizer step.
 Command: `python train/train.py --data_dir $DATA_DIR --seed 20261121 --initial-out initial.pt --out weights.pt`.
 A clean, network-free rerun from `train.npz` alone regenerates the augmentation and reproduces `weights.pt`
-byte-identically (684 s, RTX 5060 laptop GPU). Artifact `cell-signalling-iter1-noskip-gen.zip`, SHA-256
+byte-identically (684 s, RTX 5060 laptop GPU). Byte identity holds on the same device and software stack only.
+On CPU the weights differ but the scores agree within seed spread (see `results/repro-cpu-ensemble-noskip-explore2-v2.json`). Artifact `cell-signalling-iter1-noskip-gen.zip`, SHA-256
 `bc55e302257001ac71bc3c63513f1379d13b141f78f2725fbb8d557dcb08d5f6`.
 
 ## Controls (final model, validation)
