@@ -1,4 +1,5 @@
-# cell-signalling — Galileo Hackathon 2026 Track 2 (team BioHacking, G2-16)
+# cell-signalling — Galileo Hackathon 2026 Track 2 (team BioHacking, G2-16), Won award for Outstanding Research and Insight
+
 
 ## Final submission: R7 ensemble (v2)
 
